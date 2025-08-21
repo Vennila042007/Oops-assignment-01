@@ -1,0 +1,71 @@
+import java.util.ArrayList;
+import java.util.List;
+
+// Book class
+class Book {
+    private String title;
+    private String author;
+
+    // Constructor
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+    }
+
+    // Getters
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+}
+
+// Library class
+class Library {
+    private List<Book> books;
+
+    // Constructor
+    public Library() {
+        books = new ArrayList<>();
+    }
+
+    // Add a book to the library
+    public void addBook(Book book) {
+        books.add(book);
+    }
+
+    // List all books by a specific author
+    public List<Book> listBooksByAuthor(String authorName) {
+        List<Book> result = new ArrayList<>();
+        for (Book book : books) {
+            if (book.getAuthor().equalsIgnoreCase(authorName)) {
+                result.add(book);
+            }
+        }
+        return result;
+    }
+}
+
+// Main class to test the functionality
+public class Main {
+    public static void main(String[] args) {
+        Library library = new Library();
+
+        // Adding books
+        library.addBook(new Book("The Hobbit", "J.R.R. Tolkien"));
+        library.addBook(new Book("The Fellowship of the Ring", "J.R.R. Tolkien"));
+        library.addBook(new Book("1984", "George Orwell"));
+        library.addBook(new Book("Animal Farm", "George Orwell"));
+
+        // Listing books by J.R.R. Tolkien
+        String authorToSearch = "J.R.R. Tolkien";
+        List<Book> booksByAuthor = library.listBooksByAuthor(authorToSearch);
+
+        System.out.println("Books by " + authorToSearch + ":");
+        for (Book book : booksByAuthor) {
+            System.out.println("- " + book.getTitle());
+        }
+    }
+}
